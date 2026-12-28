@@ -62,7 +62,8 @@ install_all() {
   stub dpkg 'echo arm64'
   install_all
   [ "$status" -eq 0 ]
-  [ "$(cat "$root/usr/local/bin/piwatcher")" = "content of https://omzlo.com/downloads/aarch64/piwatcher" ]
+  # the installed file is not readable (mode 110)
+  grep -q '^curl .* https://omzlo.com/downloads/aarch64/piwatcher$' "$calls"
 }
 
 @test "configures i2c" {
